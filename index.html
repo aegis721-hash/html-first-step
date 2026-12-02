@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTML 첫걸음</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+/* 배치: 왼쪽에 따라오는 목차, 오른쪽에 넓은 여백의 수업. 청자=태그, 자두=속성, 유자=내용 */
+:root{--bg:#edf2ef;--surface:#f8fbf9;--fg:#1c2926;--muted:#566863;--line:#c9d5cf;--tag:#176757;--attr:#8d315b;--mark:#f2e08c;--on-mark:#352c04;--good:#176757;--on-tag:#f6fbf8;
+--display:"Hahmlet","AppleMyungjo","Batang",serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--code:"IBM Plex Mono",Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141e1b;--surface:#1a2723;--fg:#e2ebe6;--muted:#9bb0a7;--line:#33453e;--tag:#86cbb5;--attr:#e7a0bf;--mark:#e2cc6c;--on-mark:#2a2302;--good:#86cbb5;--on-tag:#0d2720;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141e1b;--surface:#1a2723;--fg:#e2ebe6;--muted:#9bb0a7;--line:#33453e;--tag:#86cbb5;--attr:#e7a0bf;--mark:#e2cc6c;--on-mark:#2a2302;--good:#86cbb5;--on-tag:#0d2720;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--fg);font:400 17px/1.8 var(--body);word-break:keep-all;overflow-wrap:break-word}
+::selection{background:var(--mark);color:var(--on-mark)}
+.wrap{max-width:1240px;margin:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:88px 64px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(48px,8vw,96px);line-height:1.1}h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font:600 17px/1.5 var(--body)}
+p{max-width:62ch}
+code{font-family:var(--code);font-size:.92em}
+.t{color:var(--tag)}.a{color:var(--attr)}
+header,section,footer{display:grid;gap:20px;min-width:0}
+header{gap:32px}
+header>*,section>*{min-width:0}
+.lead{font-size:clamp(18px,2vw,21px)}
+.dissect{display:flex;flex-wrap:wrap;gap:20px .45em;font:400 clamp(21px,2.9vw,36px)/1.5 var(--code);padding-block:32px 8px}
+.dissect div{display:grid;gap:8px;align-content:start}
+.dissect small{font:400 14px/1.5 var(--body);color:var(--muted);border-top:1px solid currentColor;padding-top:8px}
+.dissect .c span{background:var(--mark);color:var(--on-mark);padding-inline:.25em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header .row{gap:12px 20px;color:var(--muted)}
+button{font:600 15px/1.5 var(--body);padding:9px 14px;border:0;border-radius:2px;background:transparent;color:var(--muted);cursor:pointer;transition:background-color .15s,color .15s}
+@media(hover:hover){button:hover{color:var(--fg);background:color-mix(in srgb,var(--tag) 12%,transparent)}}
+button.main-btn{background:var(--tag);color:var(--on-tag);padding-inline:20px}
+@media(hover:hover){button.main-btn:hover{background:color-mix(in srgb,var(--tag) 86%,var(--fg));color:var(--on-tag)}}
+:focus-visible{outline:2px solid var(--attr);outline-offset:3px}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:72px;margin-top:104px;align-items:start}
+.rail{position:sticky;top:32px;font-size:15px;line-height:1.5;display:grid;gap:16px}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail a{display:flex;gap:12px;align-items:center;padding-block:6px;color:var(--muted);text-decoration:none}
+.rail a::before{content:"";flex:none;width:8px;height:8px;border:1px solid currentColor;border-radius:50%}
+.rail a.done::before{background:var(--tag);border-color:var(--tag)}
+@media(hover:hover){.rail a:hover{color:var(--fg)}}
+.rail a[aria-current]{color:var(--tag);font-weight:600}
+.rail .more a::before{visibility:hidden}
+.rail p{color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+main,#lessons{display:grid;gap:120px;min-width:0}
+.bench{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-bottom:0;background:var(--surface);margin-top:12px}
+.bench>div{min-width:0;display:flex;flex-direction:column}
+.bench>div+div{border-left:1px solid var(--line)}
+.bench label,.cap{font-size:13px;color:var(--muted);padding:12px 20px 0}
+.ed{display:grid;flex:1;min-height:210px;min-width:0}
+.ed pre,.ed textarea{grid-area:1/1;margin:0;border:0;padding:12px 20px 24px;width:100%;min-width:0;font:400 15px/1.8 var(--code);letter-spacing:0;tab-size:2;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+.ed pre{color:var(--fg);pointer-events:none}
+.ed textarea{position:relative;background:transparent;color:transparent;caret-color:var(--fg);resize:none;overflow:hidden;border-radius:0}
+.ed textarea::selection{background:color-mix(in srgb,var(--tag) 28%,transparent);color:transparent}
+.ed textarea:focus-visible{outline-offset:-2px}
+@media(forced-colors:active){.ed pre{visibility:hidden}.ed textarea{color:CanvasText}}
+.out{padding:4px 20px 24px;overflow:auto;flex:1}
+.mission{display:grid;gap:10px;border:1px solid var(--line);padding:20px;margin-top:-20px}
+.mission .row{margin-top:6px}
+.msg:empty{display:none}.msg{font-weight:600}.msg.ok{color:var(--good)}.msg.no{color:var(--attr)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 20px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;font-weight:400;color:var(--muted)}td code{white-space:nowrap}
+.steps{margin:0;padding-left:1.4em;display:grid;gap:10px}.steps ::marker{color:var(--tag)}
+#faq h3{margin-top:12px}#faq h3+p{margin-top:-12px}
+footer{margin-top:120px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:15px}
+footer button{margin-left:-14px}
+.xray [data-t]{outline:1px dashed color-mix(in srgb,var(--tag) 60%,transparent);outline-offset:4px;position:relative}
+.xray [data-t]::before{content:attr(data-t);position:absolute;right:0;top:-12px;font:400 11px/16px var(--code);letter-spacing:0;background:var(--tag);color:var(--on-tag);padding:0 6px;z-index:2}
+@media(max-width:900px){.wrap{padding-block-start:56px}.body{grid-template-columns:minmax(0,1fr);gap:72px;margin-top:72px}.rail{position:static}.rail nav>ol{columns:2}.rail li{break-inside:avoid}main,#lessons{gap:88px}}
+@media(max-width:680px){.bench{grid-template-columns:minmax(0,1fr)}.bench>div+div{border-left:0;border-top:1px solid var(--line)}.ed{min-height:150px}.ed pre,.ed textarea{font-size:16px}}
+.theme{position:fixed;z-index:20;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,calc(env(safe-area-inset-right,0px) + 8px));display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--muted);font:400 13px/1.5 var(--body)}
+@media(hover:hover){.theme:hover{background:var(--surface);color:var(--fg)}}
+.track{position:relative;flex:none;width:38px;height:22px;border-radius:999px;background:var(--line);transition:background-color .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .2s}
+.theme[aria-checked="true"] .track{background:var(--tag)}
+.theme[aria-checked="true"] .track::after{transform:translateX(16px);background:var(--on-tag)}
+/* 휴대폰: 한 열, 넉넉한 터치 영역(44px), 줄어든 여백 */
+@media(max-width:680px){
+ body{font-size:16px;line-height:1.75}
+ .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:76px 40px}
+ h1{font-size:clamp(44px,13vw,60px)}h2{font-size:27px}
+ header{gap:24px}.lead{font-size:17px}
+ .dissect{font-size:clamp(18px,5.4vw,22px);gap:16px .4em;padding-block:16px 0}
+ .dissect small{font-size:13px}
+ header .row{display:grid;gap:10px;justify-items:start}
+ button{min-height:44px}
+ .body{margin-top:56px;gap:56px}
+ main,#lessons{gap:72px}
+ .rail{gap:12px}
+ .rail nav>ol{columns:1}
+ .rail nav>ol,.rail .more{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ .rail a{padding-block:10px;font-size:15px}
+ .rail .more a::before{display:none}
+ .bench{margin-top:4px}
+ .bench label,.cap{padding:10px 16px 0}
+ .ed pre,.ed textarea{padding:8px 16px 20px;line-height:1.7}
+ .out{padding:4px 16px 20px}
+ .mission{padding:16px;margin-top:-8px}
+ .mission .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .mission .row button{border:1px solid var(--line);padding-inline:4px}
+ .mission .row .chk,.mission .row .copy{grid-column:1/-1;border-color:transparent}
+ th,td{padding-right:12px}
+ footer{margin-top:72px}footer button{margin-left:0;border:1px solid var(--line)}
+ .theme{top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,calc(env(safe-area-inset-right,0px) + 8px));padding:4px;gap:0;min-height:0}
+ .theme .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .track{width:44px;height:28px}.track::after{top:4px;left:4px;width:20px;height:20px}
+ .theme[aria-checked="true"] .track::after{transform:translateX(16px)}
+}
+@media(max-width:360px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.rail nav>ol{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.track,.track::after{transition:none}}
+</style>
+<script>try{const t=localStorage.getItem('html-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<button id="theme" class="theme" role="switch" aria-checked="false"><span class="lbl">어두운 화면</span><span class="track" aria-hidden="true"></span></button>
+<div class="wrap">
+<header>
+<h1>HTML 첫걸음</h1>
+<p class="lead">HTML은 글이나 사진에 이름표를 붙이는 방법입니다. “이건 제목”, “이건 문단”이라고 표시해 두면 브라우저가 그에 맞게 화면에 보여 줍니다.</p>
+<div class="dissect">
+<div class="t"><span>&lt;a</span><small>여는 태그</small></div>
+<div class="a"><span>href="cafe.html"</span><small>속성: 이동할 주소</small></div>
+<div class="t"><span>&gt;</span></div>
+<div class="c"><span>카페 구경하기</span><small>내용: 화면에 보이는 글</small></div>
+<div class="t"><span>&lt;/a&gt;</span><small>닫는 태그</small></div>
+</div>
+<div class="row"><button id="xray" class="main-btn" aria-pressed="false">이 페이지의 태그 보기</button><span>지금 보는 화면도 HTML입니다. 눌러서 확인해 보세요.</span></div>
+</header>
+<div class="body">
+<aside class="rail"><nav aria-label="수업 목록"><ol id="toc"></ol></nav>
+<p id="prog" aria-live="polite"></p>
+<ol class="more"><li><a href="#vscode">직접 만들기</a></li><li><a href="#cheat">자주 쓰는 태그</a></li><li><a href="#faq">헷갈리기 쉬운 것</a></li></ol></aside>
+<main>
+<p>코드를 고치면 결과가 바로 바뀝니다. 틀려도 망가지지 않으니 마음껏 고쳐 보세요.</p>
+<div id="lessons"></div>
+<section id="vscode"><h2>내 컴퓨터에서 직접 만들기</h2>
+<ol class="steps"><li>VS Code에서 새 파일을 만듭니다.</li><li>이름을 <code>hello.html</code>로 저장합니다. 끝의 <code>.html</code>이 중요합니다.</li><li>마지막 수업에서 만든 코드를 복사해 붙여 넣고 저장합니다(Mac은 ⌘S, Windows는 Ctrl+S).</li><li>Finder나 파일 탐색기에서 파일을 두 번 누르면 브라우저가 열립니다.</li><li>코드를 고치고 저장한 뒤, 브라우저를 새로고침하면 바뀐 결과가 보입니다.</li></ol>
+<p>아직은 내 컴퓨터에만 있는 페이지입니다. 다른 사람에게 보여 주려면 웹 서버에 올려야 합니다.</p></section>
+<section id="cheat"><h2>자주 쓰는 태그</h2><p>외우지 말고 필요할 때 찾아보세요.</p><div class="scroll"><table><thead><tr><th>태그</th><th>쓰임</th></tr></thead><tbody id="tags"></tbody></table></div></section>
+<section id="faq"><h2>헷갈리기 쉬운 것</h2>
+<h3>HTML, CSS, JavaScript는 뭐가 다른가요?</h3><p>집에 비유하면 HTML은 기둥과 방, CSS는 벽지와 페인트, JavaScript는 스위치를 눌렀을 때 켜지는 전등입니다.</p>
+<h3>코드에서 줄을 바꿨는데 왜 화면은 그대로인가요?</h3><p>브라우저는 이어진 공백과 줄바꿈을 한 칸으로 봅니다. 문단을 나누려면 <code>&lt;p&gt;</code>, 문단 안에서 줄만 바꾸려면 <code>&lt;br&gt;</code>을 씁니다.</p>
+<h3>모든 태그를 닫아야 하나요?</h3><p>대부분은 닫습니다. 내용을 감싸지 않는 <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;meta&gt;</code> 같은 태그는 닫지 않습니다.</p></section>
+</main>
+</div>
+<footer><p>완료 기록은 지금 쓰는 브라우저에만 저장됩니다.</p><div class="row"><button id="clear">완료 기록 지우기</button></div></footer>
+</div>
+<script>
+const CAT='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180"><rect width="240" height="180" fill="#8fd0be"/><path d="M65 85V30l35 25h40l35-25v75a55 50 0 0 1-110 0z" fill="#f2a541"/><circle cx="98" cy="95" r="7" fill="#222"/><circle cx="142" cy="95" r="7" fill="#222"/><path d="M112 115h16l-8 9z" fill="#222"/></svg>');
+const txt=(d,s)=>(d.querySelector(s)?.textContent||'').trim();
+const full='<!doctype html>\n<html lang="ko">\n<head>\n  <meta charset="utf-8">\n  <title>나의 첫 페이지</title>\n</head>\n<body>\n  <h1>안녕하세요</h1>\n</body>\n</html>';
+const mine='<!doctype html>\n<html lang="ko">\n<head>\n  <meta charset="utf-8">\n  <title>나를 소개합니다</title>\n</head>\n<body>\n  <h1>나의 소개</h1>\n  <p>여기에 나를 소개해 보세요.</p>\n\n</body>\n</html>';
+// 제목, 설명, 시작 코드, 미션, 힌트, 정답, 검사
+const L=[
+['태그로 감싸기','태그는 <code class="t">&lt;p&gt;</code>로 열고 <code class="t">&lt;/p&gt;</code>로 닫습니다. 닫는 태그에는 빗금(/)이 있습니다. <code>p</code>는 문단(paragraph)이라는 뜻입니다.','<p>나는 문단입니다.</p>\n나는 아직 태그가 없어요.','둘째 줄도 p 태그로 감싸 보세요.','둘째 줄 앞에 <p>, 뒤에 </p>를 넣으세요.','<p>나는 문단입니다.</p>\n<p>나는 이제 태그가 있어요.</p>',(d,s)=>d.querySelectorAll('p').length>1&&(s.match(/<\/p>/gi)||[]).length>1&&[...d.querySelectorAll('p')].every(p=>p.textContent.trim())],
+['제목과 문단','제목은 <code class="t">h1</code>부터 <code class="t">h6</code>까지 있습니다. 숫자가 작을수록 중요한 제목입니다. 글자 크기가 아니라 글의 구조에 맞춰 고릅니다.','<h1>우리 동네 빵집</h1>\n<p>매일 아침 빵을 굽습니다.</p>','아래에 h2 작은 제목을 추가해 보세요.','예: <h2>오늘의 빵</h2>','<h1>우리 동네 빵집</h1>\n<p>매일 아침 빵을 굽습니다.</p>\n<h2>오늘의 빵</h2>',(d,s)=>txt(d,'h1')&&txt(d,'h2')&&/<\/h2>/i.test(s)],
+['목록','<code class="t">ul</code>은 점 목록, <code class="t">ol</code>은 번호 목록입니다. 항목 하나하나는 그 안에 <code class="t">li</code>로 넣습니다. 이렇게 태그 안에 태그를 넣을 수 있습니다.','<ul>\n  <li>식빵</li>\n  <li>단팥빵</li>\n</ul>','번호 목록(ol)으로 바꾸고 항목을 3개로 늘려 보세요.','여는 ul과 닫는 ul을 모두 ol로 바꾸고 li를 한 줄 더 쓰세요.','<ol>\n  <li>식빵</li>\n  <li>단팥빵</li>\n  <li>소금빵</li>\n</ol>',(d,s)=>d.querySelectorAll('ol>li').length>2&&/<\/ol>/i.test(s)&&!/<\/?ul/i.test(s)],
+['링크와 속성','<code class="t">a</code>는 링크입니다. 어디로 갈지는 <code class="a">href</code> 속성에 적습니다. 속성은 여는 태그 안에 <code class="a">이름="값"</code> 모양으로 씁니다.','<a href="https://example.com">예시 사이트</a>','주소를 https://www.wikipedia.org 로 바꾸고 링크 글자도 바꿔 보세요.','href의 따옴표 안이 주소, 두 태그 사이가 글자입니다.','<a href="https://www.wikipedia.org">위키백과</a>',(d,s)=>/^https:\/\/www\.wikipedia\.org\/?$/.test(d.querySelector('a')?.getAttribute('href')||'')&&txt(d,'a')&&txt(d,'a')!=='예시 사이트'],
+['이미지','<code class="t">img</code>는 닫는 태그가 없습니다. <code class="a">src</code>에는 파일 위치를, <code class="a">alt</code>에는 사진 설명을 씁니다. alt는 사진이 안 보이거나 화면을 소리로 들을 때 쓰입니다. <code>cat.jpg</code>는 이 실습장에 준비된 그림입니다.','<img src="cat.jpg" alt="">','alt에 그림을 설명하는 글을 써 보세요.','예: alt="초록 배경의 주황색 고양이"','<img src="cat.jpg" alt="초록 배경의 주황색 고양이">',d=>d.querySelector('img')?.getAttribute('src')==='cat.jpg'&&d.querySelector('img').alt.trim()],
+['구역 나누기','<code class="t">header</code>는 머리말, <code class="t">main</code>은 본문, <code class="t">footer</code>는 꼬리말입니다. 모양은 거의 바뀌지 않지만 어느 부분인지 알려 줍니다. 뜻 없이 묶을 때는 <code class="t">div</code>를 씁니다.','<header>\n  <h1>우리 동네 빵집</h1>\n</header>\n\n<p>오늘은 소금빵이 맛있어요.</p>\n\n<footer>\n  <p>매주 월요일은 쉽니다.</p>\n</footer>','가운데 문단을 main으로 감싸 보세요.','가운데 p의 앞줄에 <main>, 뒷줄에 </main>을 넣으세요.','<header>\n  <h1>우리 동네 빵집</h1>\n</header>\n\n<main>\n  <p>오늘은 소금빵이 맛있어요.</p>\n</main>\n\n<footer>\n  <p>매주 월요일은 쉽니다.</p>\n</footer>',(d,s)=>d.querySelector('main>p')&&!d.querySelector('main footer')&&/<\/main>/i.test(s)],
+['문서 전체 뼈대','실제 파일에는 아래 뼈대가 있습니다. <code class="t">head</code>에는 문서 정보, <code class="t">body</code>에는 화면에 보일 내용이 들어갑니다. <code>lang="ko"</code>는 한국어, <code>charset="utf-8"</code>은 글자가 깨지지 않게 하는 설정입니다.',full,'브라우저 탭에 보이는 이름인 title을 바꿔 보세요.','<title>과 </title> 사이의 글자를 바꾸세요. 결과 화면 본문에는 나타나지 않습니다.',full.replace('나의 첫 페이지','빵집 이야기'),(d,s)=>d.title.trim()&&d.title!=='나의 첫 페이지'&&/<\/title>/i.test(s)&&/<body/i.test(s)],
+['CSS로 꾸미기','꾸미기는 CSS가 맡습니다. <code class="t">style</code> 태그 안에 <code>대상 { 성질: 값; }</code> 모양으로 씁니다. 여기서 <code>h1</code>은 “모든 h1”을 뜻합니다.','<style>\n  h1 { color: blue; }\n</style>\n<h1>색을 입혀 보세요</h1>','글자색을 green으로 바꿔 보세요.','blue를 green으로 바꾸고 끝의 ;은 남겨 두세요.','<style>\n  h1 { color: green; }\n</style>\n<h1>색을 입혀 보세요</h1>',d=>/h1\s*\{[^}]*color\s*:\s*green\s*[;}]/i.test(d.querySelector('style')?.textContent||'')&&txt(d,'h1')],
+['나의 첫 홈페이지','지금까지 배운 것으로 나를 소개하는 페이지를 만들어 봅시다. 완성하면 코드를 복사해 내 컴퓨터에 저장할 수 있습니다.',mine,'좋아하는 것 목록(ul과 li)과 링크(a)를 추가해 보세요.','</body> 윗줄에 ul과 a를 쓰세요. a에는 href가 필요합니다.',mine.replace('\n\n</body>','\n  <h2>좋아하는 것</h2>\n  <ul>\n    <li>산책</li>\n    <li>빵</li>\n  </ul>\n  <a href="https://example.com">내가 자주 가는 곳</a>\n</body>'),d=>txt(d,'ul>li')&&txt(d,'a[href]')&&d.querySelector('a').getAttribute('href')&&txt(d,'h1')]
+];
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('html-done')||'[]'))}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// 편집기 색칠: 태그는 청자색, 속성은 자두색. 투명한 textarea 뒤의 pre에 그린다
+const paint=s=>s.split(/(<[!\/]?[a-z][^<>]*>?)/i).map((x,i)=>{if(i%2===0)return esc(x);const m=x.match(/^(<[!\/]?[a-z][\w-]*)([\s\S]*?)(\/?>?)$/i);return `<span class="t">${esc(m[1])}</span><span class="a">${esc(m[2])}</span><span class="t">${m[3]}</span>`}).join('')+'\n';
+const parse=s=>new DOMParser().parseFromString(s,'text/html');
+function progress(){L.forEach((_,i)=>$('toc').children[i].firstChild.classList.toggle('done',done.has(i)));$('prog').textContent=`미션 ${L.length}개 중 ${done.size}개 완료`;try{localStorage.setItem('html-done',JSON.stringify([...done]))}catch(e){}}
+L.forEach(([title,desc,start,mission,hint,answer,check],i)=>{
+ $('toc').insertAdjacentHTML('beforeend',`<li><a href="#lesson-${i+1}">${title}</a></li>`);
+ const s=document.createElement('section');s.id=`lesson-${i+1}`;
+ s.innerHTML=`<h2>${i+1}. ${title}</h2><p>${desc}</p><div class="bench"><div><label for="code-${i}">코드 (여기를 고치세요)</label><div class="ed"><pre aria-hidden="true"></pre><textarea id="code-${i}" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></div></div><div><div class="cap">결과</div><div class="out"></div></div></div><div class="mission"><h3>미션</h3><p class="m"></p><div class="row"><button class="main-btn chk">확인하기</button><button class="hint">힌트 보기</button><button class="ans">정답 넣기</button><button class="reset">처음 코드로</button>${i===L.length-1?'<button class="copy">코드 복사</button>':''}</div><p class="msg" aria-live="polite"></p></div>`;
+ $('lessons').append(s);
+ const q=x=>s.querySelector(x),ta=q('textarea'),msg=q('.msg');
+ const root=q('.out').attachShadow({mode:'open'});
+ q('.m').textContent=mission;ta.value=start;
+ const say=(t,c='')=>{msg.textContent=t;msg.className='msg '+c};
+ const render=()=>{q('.ed pre').innerHTML=paint(ta.value);const d=parse(ta.value);d.querySelectorAll('img').forEach(m=>{if(m.getAttribute('src')==='cat.jpg')m.src=CAT});
+  d.querySelectorAll('script').forEach(x=>x.remove());
+  const base='<style>:host{display:block}a{color:var(--tag)}img{max-width:100%}</style>';
+  root.innerHTML=base+[...d.head.querySelectorAll('style')].map(x=>x.outerHTML).join('')+d.body.innerHTML};
+ root.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();say('이 링크는 “'+(a.getAttribute('href')||'주소 없음')+'”(으)로 연결됩니다. 실습 중이라 이동하지는 않습니다.')}});
+ root.addEventListener('submit',e=>e.preventDefault());
+ ta.oninput=()=>{render();say('')};
+ const set=v=>{ta.value=v;render()};
+ q('.chk').onclick=()=>{if(check(parse(ta.value),ta.value)){done.add(i);progress();say('잘했습니다. 미션을 완료했어요.','ok')}else say('아직 조금 달라요. 힌트: '+hint,'no')};
+ q('.hint').onclick=()=>say(hint);
+ q('.ans').onclick=()=>{set(answer);say('정답을 넣었습니다. 처음 코드와 무엇이 다른지 보세요.')};
+ q('.reset').onclick=()=>{set(start);say('처음 코드로 되돌렸습니다.')};
+ if(q('.copy'))q('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);say('코드를 복사했습니다.','ok')}catch(e){ta.focus();ta.select();say('코드를 선택했습니다. ⌘C 또는 Ctrl+C로 복사하세요.')}};
+ render();
+});
+[['h1 ~ h6','제목'],['p','문단'],['br','줄바꿈'],['strong','중요한 글'],['em','강조하는 글'],['ul / ol / li','점 목록 / 번호 목록 / 항목'],['a','링크'],['img','이미지'],['table / tr / td','표 / 줄 / 칸'],['button','버튼'],['input','입력칸'],['header / main / footer','머리말 / 본문 / 꼬리말'],['nav','메뉴'],['section','주제별 구역'],['div / span','뜻 없이 묶기 (덩어리 / 글자 일부)']].forEach(([t,u])=>$('tags').insertAdjacentHTML('beforeend',`<tr><td><code class="t">${t}</code></td><td>${u}</td></tr>`));
+document.querySelectorAll('header,main,section,footer,nav,h1,h2,h3,p,ul,ol,.bench').forEach(e=>e.dataset.t=e.localName);
+$('xray').onclick=e=>{const on=document.body.classList.toggle('xray');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'태그 숨기기':'이 페이지의 태그 보기'};
+$('clear').onclick=()=>{done.clear();progress()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;document.querySelectorAll('.rail a').forEach(a=>{if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main section[id]').forEach(x=>io.observe(x));
+const tg=$('theme'),mq=matchMedia('(prefers-color-scheme: dark)'),html=document.documentElement;
+const cur=()=>html.dataset.theme||(mq.matches?'dark':'light');
+const sync=()=>tg.setAttribute('aria-checked',cur()==='dark');
+tg.onclick=()=>{const t=cur()==='dark'?'light':'dark';html.dataset.theme=t;try{localStorage.setItem('html-theme',t)}catch(e){}};
+mq.addEventListener('change',sync);new MutationObserver(sync).observe(html,{attributes:true,attributeFilter:['data-theme']});sync();
+progress();
+</script>
+</body>
+</html>
